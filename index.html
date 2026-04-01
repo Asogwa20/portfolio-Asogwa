@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asogwa Precious | Tech Engineer Portfolio</title>
+  <meta
+    name="description"
+    content="Professional portfolio of Asogwa Precious, a Tech Engineer and Electrical/Electronics student building digital and energy solutions for sustainable impact."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4efe6;
+      --bg-accent: radial-gradient(circle at top left, rgba(19, 117, 71, 0.14), transparent 32%),
+        radial-gradient(circle at right, rgba(201, 90, 32, 0.16), transparent 30%),
+        linear-gradient(180deg, #fbf8f2 0%, #f1e8da 100%);
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface-strong: rgba(255, 255, 255, 0.92);
+      --surface-border: rgba(67, 49, 31, 0.1);
+      --text: #1f1b16;
+      --muted: #5b5348;
+      --primary: #0f7a4c;
+      --primary-strong: #0b5f3b;
+      --secondary: #bd5c24;
+      --shadow: 0 20px 50px rgba(35, 28, 22, 0.12);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 999px;
+      --max-width: 1180px;
+      --nav-height: 82px;
+    }
+
+    body.dark {
+      color-scheme: dark;
+      --bg: #09130f;
+      --bg-accent: radial-gradient(circle at top left, rgba(63, 176, 110, 0.22), transparent 30%),
+        radial-gradient(circle at right, rgba(245, 140, 82, 0.16), transparent 25%),
+        linear-gradient(180deg, #0b1712 0%, #08110d 100%);
+      --surface: rgba(12, 28, 21, 0.72);
+      --surface-strong: rgba(11, 24, 18, 0.9);
+      --surface-border: rgba(168, 198, 182, 0.12);
+      --text: #f4f2ec;
+      --muted: #c6c1b6;
+      --primary: #5ecb93;
+      --primary-strong: #43a774;
+      --secondary: #f2a16d;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Manrope", sans-serif;
+      background: var(--bg-accent);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 80px 80px;
+      opacity: 0.18;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent 85%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--max-width));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .nav-wrap {
+      min-height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .brand strong,
+    .section-heading h2,
+    .hero-title {
+      font-family: "Space Grotesk", sans-serif;
+      letter-spacing: -0.04em;
+    }
+
+    .brand strong {
+      font-size: 1rem;
+    }
+
+    .brand span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      color: var(--muted);
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle,
+    .menu-toggle,
+    .btn {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .theme-toggle,
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface-strong);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .theme-toggle:hover,
+    .menu-toggle:hover {
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    .hero {
+      padding: 5rem 0 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .glass-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero-card {
+      padding: clamp(1.8rem, 3vw, 3rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 520px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -28% auto;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(15, 122, 76, 0.24), transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: fit-content;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      color: var(--primary-strong);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.7rem, 7vw, 5.6rem);
+      line-height: 0.95;
+      margin: 0;
+      max-width: 10ch;
+    }
+
+    .hero-card p {
+      font-size: 1.1rem;
+      max-width: 58ch;
+      color: var(--muted);
+      margin: 1.5rem 0 0;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.95rem 1.35rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      color: #f8fffb;
+      box-shadow: 0 18px 30px rgba(15, 122, 76, 0.24);
+    }
+
+    .btn-secondary {
+      background: var(--surface-strong);
+      color: var(--text);
+      border: 1px solid var(--surface-border);
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 30px rgba(21, 30, 24, 0.16);
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .metric-card,
+    .mini-card {
+      padding: 1.5rem;
+    }
+
+    .metric-card h3,
+    .mini-card h3,
+    .project-card h3,
+    .service-card h3,
+    .info-card h3,
+    .experience-card h3,
+    .problem-card h3,
+    .contact-card h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1.2rem;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .stat {
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: color-mix(in srgb, var(--surface-strong) 88%, transparent);
+      border: 1px solid var(--surface-border);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.7rem;
+      margin-bottom: 0.25rem;
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    section {
+      padding: 1.6rem 0 2.2rem;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .section-heading span {
+      color: var(--secondary);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      line-height: 1.05;
+    }
+
+    .section-heading p,
+    .card-copy,
+    .muted {
+      color: var(--muted);
+    }
+
+    .about-grid,
+    .experience-grid,
+    .impact-grid,
+    .problems-grid,
+    .why-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .services-grid,
+    .projects-grid,
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .glass-card,
+    .service-card,
+    .project-card,
+    .experience-card,
+    .info-card,
+    .problem-card,
+    .contact-card,
+    .cert-card {
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card,
+    .project-card,
+    .experience-card,
+    .info-card,
+    .problem-card,
+    .contact-card,
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      backdrop-filter: blur(14px);
+    }
+
+    .service-card:hover,
+    .project-card:hover,
+    .experience-card:hover,
+    .info-card:hover,
+    .problem-card:hover,
+    .contact-card:hover,
+    .cert-card:hover {
+      transform: translateY(-6px);
+      border-color: color-mix(in srgb, var(--primary) 32%, var(--surface-border));
+      box-shadow: 0 24px 40px rgba(23, 32, 27, 0.15);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.2rem;
+    }
+
+    .tag {
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      color: var(--primary-strong);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .service-icon,
+    .problem-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 20%, transparent), color-mix(in srgb, var(--secondary) 18%, transparent));
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .project-shot {
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-md);
+      margin-bottom: 1rem;
+      background:
+        linear-gradient(135deg, rgba(15, 122, 76, 0.22), rgba(189, 92, 36, 0.18)),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent);
+      border: 1px solid var(--surface-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-shot::before,
+    .project-shot::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(4px);
+    }
+
+    .project-shot::before {
+      width: 120px;
+      height: 120px;
+      top: -20px;
+      right: -10px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .project-shot::after {
+      width: 160px;
+      height: 160px;
+      bottom: -40px;
+      left: -20px;
+      background: rgba(15, 122, 76, 0.18);
+    }
+
+    .project-card .btn {
+      margin-top: 1rem;
+    }
+
+    .timeline-note {
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: color-mix(in srgb, var(--surface-strong) 88%, transparent);
+      border-left: 4px solid var(--secondary);
+      color: var(--muted);
+    }
+
+    .impact-list,
+    .why-list {
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .impact-item,
+    .why-item {
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: color-mix(in srgb, var(--surface-strong) 86%, transparent);
+      border: 1px solid var(--surface-border);
+    }
+
+    .cert-card {
+      min-height: 210px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background:
+        linear-gradient(180deg, color-mix(in srgb, var(--surface-strong) 94%, transparent), color-mix(in srgb, var(--surface) 90%, transparent)),
+        repeating-linear-gradient(
+          135deg,
+          transparent,
+          transparent 16px,
+          rgba(255, 255, 255, 0.05) 16px,
+          rgba(255, 255, 255, 0.05) 32px
+        );
+    }
+
+    .cert-card strong {
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-card form {
+      display: grid;
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .field label {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--surface-border);
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--surface-strong) 92%, transparent);
+      color: var(--text);
+      padding: 0.95rem 1rem;
+      font: inherit;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: color-mix(in srgb, var(--primary) 55%, var(--surface-border));
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent);
+    }
+
+    .field textarea {
+      min-height: 160px;
+      resize: vertical;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .contact-link {
+      display: block;
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: color-mix(in srgb, var(--surface-strong) 88%, transparent);
+      border: 1px solid var(--surface-border);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .contact-link:hover {
+      transform: translateX(4px);
+      border-color: color-mix(in srgb, var(--primary) 35%, var(--surface-border));
+    }
+
+    footer {
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .experience-grid,
+      .impact-grid,
+      .problems-grid,
+      .why-grid,
+      .contact-grid,
+      .services-grid,
+      .projects-grid,
+      .cert-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        min-height: unset;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 0.75rem);
+        right: 1rem;
+        left: 1rem;
+        padding: 1rem;
+        border-radius: 20px;
+        background: var(--surface-strong);
+        border: 1px solid var(--surface-border);
+        box-shadow: var(--shadow);
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(calc(100% - 1.2rem), var(--max-width));
+      }
+
+      .hero {
+        padding-top: 3.5rem;
+      }
+
+      .cta-row {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        max-width: unset;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="Asogwa Precious home">
+        <strong>Asogwa Precious</strong>
+        <span>Tech Engineer - Energy & Digital Solutions</span>
+      </a>
+
+      <div class="nav-actions">
+        <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#impact">Impact</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light and dark mode">DL</button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">Nav</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-card reveal">
+          <div class="eyebrow">Sustainable Solutions - Digital Innovation</div>
+          <h1 class="hero-title">Asogwa Precious</h1>
+          <p>
+            I build digital and energy solutions that solve real-world problems and drive sustainable impact.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn btn-secondary" href="#contact">Let's Work Together</a>
+          </div>
+        </div>
+
+        <div class="hero-side reveal">
+          <div class="metric-card glass-card">
+            <h3>Where tech meets energy</h3>
+            <p class="card-copy">
+              Tech Engineer and Electrical/Electronics student creating practical digital systems, clean-energy projects,
+              and community-focused solutions.
+            </p>
+            <div class="stat-grid">
+              <div class="stat">
+                <strong>9+</strong>
+                <span>Service areas across digital, electrical, and sustainability work</span>
+              </div>
+              <div class="stat">
+                <strong>SDGs</strong>
+                <span>Impact-driven mindset rooted in sustainability and local problem solving</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-card glass-card">
+            <h3>Core focus</h3>
+            <p class="card-copy">
+              From websites and content systems to solar support and electrical maintenance, my work blends creativity,
+              engineering, and community impact.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span>About</span>
+          <h2>Building practical solutions for a more connected and sustainable future.</h2>
+          <p>
+            I'm Asogwa Precious, a Tech Engineer and Electrical/Electronics student with experience spanning frontend
+            development, WordPress, design, writing, electrical maintenance, solar support, and climate advocacy.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="glass-card reveal">
+            <h3>Short Intro</h3>
+            <p class="card-copy">
+              I combine digital skills with hands-on technical knowledge to create solutions that are useful, accessible,
+              and efficient. Whether I'm developing web experiences, supporting energy systems, or teaching digital
+              skills, I stay focused on outcomes that improve lives and strengthen communities.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Frontend Development</span>
+              <span class="tag">Electrical & Solar</span>
+              <span class="tag">Climate Action</span>
+              <span class="tag">Digital Training</span>
+            </div>
+          </article>
+
+          <article class="glass-card reveal">
+            <h3>What shapes my work</h3>
+            <p class="card-copy">
+              My background in tech and electrical systems allows me to think across both software and infrastructure.
+              I care deeply about sustainability, local innovation, and helping people solve everyday challenges with
+              smart, practical tools.
+            </p>
+            <div class="timeline-note">
+              I'm especially interested in projects that connect technology, energy access, youth empowerment, and
+              environmental responsibility.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span>Skills & Services</span>
+          <h2>Versatile capabilities across web, media, training, and technical field work.</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon">01</div>
+            <h3>Frontend Development</h3>
+            <p class="card-copy">Responsive websites and interfaces built with HTML, CSS, and JavaScript.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">02</div>
+            <h3>WordPress Development</h3>
+            <p class="card-copy">Business, personal, and project websites tailored for usability and growth.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">03</div>
+            <h3>Graphic Design</h3>
+            <p class="card-copy">Canva-based visual assets for brands, campaigns, and awareness projects.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">04</div>
+            <h3>Video Editing & AI Video Creation</h3>
+            <p class="card-copy">Short-form, promotional, and AI-assisted video content for digital storytelling.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">05</div>
+            <h3>Writing & Content Creation</h3>
+            <p class="card-copy">Clear written communication for websites, campaigns, projects, and social content.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">06</div>
+            <h3>Electrical Repairs & Maintenance</h3>
+            <p class="card-copy">Hands-on support for diagnosing faults and maintaining electrical systems.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">07</div>
+            <h3>House Wiring</h3>
+            <p class="card-copy">Practical electrical installation work with an emphasis on safety and reliability.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">08</div>
+            <h3>Solar Installation & Maintenance</h3>
+            <p class="card-copy">Support for solar setups that improve energy access and system resilience.</p>
+          </article>
+          <article class="service-card reveal">
+
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span>Projects</span>
+          <h2>Selected work grounded in sustainability, innovation, and real-world utility.</h2>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-shot" aria-hidden="true"></div>
+            <h3>ECO-CYCLE-PAY</h3>
+            <p class="card-copy">
+              A sustainability-focused platform that promotes responsible waste management while connecting environmental
+              action with digital accessibility.
+            </p>
+            <a class="btn btn-primary" href="https://clean-eco.github.io/ECO-CYCLE-PAY/" target="_blank" rel="noreferrer">View Project</a>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-shot" aria-hidden="true"></div>
+            <h3>Inverter from E-waste Project</h3>
+            <p class="card-copy">
+              An innovative energy project exploring how discarded materials can be repurposed into useful inverter
+              systems for improved power access.
+            </p>
+            <a class="btn btn-secondary" href="#contact">View Project</a>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-shot" aria-hidden="true"></div>
+            <h3>Biogas Project</h3>
+            <p class="card-copy">
+              A sustainability-driven concept focused on alternative energy generation through biogas solutions for
+              households or communities.
+            </p>
+            <a class="btn btn-secondary" href="#contact">View Project</a>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-shot" aria-hidden="true"></div>
+            <h3>Agriculture Website</h3>
+            <p class="card-copy">
+              A web platform designed to improve digital presence, communication, and visibility for agriculture-related
+              services or initiatives.
+            </p>
+            <a class="btn btn-secondary" href="#contact">View Project</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span>Experience</span>
+          <h2>Applying technical skills in both digital spaces and physical systems.</h2>
+        </div>
+
+        <div class="experience-grid">
+          <article class="experience-card reveal">
+            <h3>Electrical & Solar Assistant</h3>
+            <p class="card-copy">
+              Assisted with electrical repairs, maintenance routines, house wiring tasks, and solar-related support,
+              helping deliver safer and more dependable energy systems.
+            </p>
+          </article>
+
+          <article class="experience-card reveal">
+            <h3>Digital Services</h3>
+            <p class="card-copy">
+              Built web pages, supported social media and digital content efforts, and created assets that help
+              individuals or organizations communicate more effectively online.
+            </p>
+          </article>
+
+          <article class="experience-card reveal">
+            <h3>Problem Solving in Practice</h3>
+            <p class="card-copy">
+              I approach challenges by understanding what's broken, what's inefficient, or what's missing, then
+              building practical solutions that are sustainable and easy to use.
+            </p>
+          </article>
+
+          <article class="experience-card reveal">
+            <h3>Cross-disciplinary Thinking</h3>
+            <p class="card-copy">
+              My ability to move between digital systems, creative communication, and technical field work gives me a
+              flexible edge when solving real-world problems.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span>Impact & Affiliations</span>
+          <h2>Driven by climate action, youth leadership, and sustainable development goals.</h2>
+        </div>
+
+        <div class="impact-grid">
+          <article class="info-card reveal">
+            <h3>Climate Activism</h3>
+            <p class="card-copy">
+              I contribute to conversations and initiatives that advance climate awareness, environmental protection,
+              and practical sustainability.
+            </p>
+            <div class="impact-list">
+              <div class="impact-item">Focused on climate resilience, clean energy, and local environmental impact.</div>
+              <div class="impact-item">Passionate about helping communities adopt more sustainable practices.</div>
+            </div>
+          </article>
+
+          <article class="info-card reveal">
+            <h3>Affiliations</h3>
+            <p class="card-copy">
+              My work is strengthened by communities and networks that care about innovation, advocacy, and growth.
+            </p>
+            <div class="impact-list">
+              <div class="impact-item">Preserve Our Roots</div>
+              <div class="impact-item">Young Influencers Network</div>
+              <div class="impact-item">Mission-aligned work centered on the SDGs and long-term sustainability.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span>Certifications</span>
+          <h2>Recognition and learning milestones that continue to shape my growth.</h2>
+        </div>
+
+        <div class="cert-grid">
+          <article class="cert-card reveal">
+            <div>
+              <strong>Earth Prize</strong>
+              <p class="muted">Certificate placeholder for image or badge.</p>
+            </div>
+          </article>
+          <article class="cert-card reveal">
+            <div>
+              <strong>JA Nigeria</strong>
+              <p class="muted">Certificate placeholder for image or badge.</p>
+            </div>
+          </article>
+          <article class="cert-card reveal">
+            <div>
+              <strong>Cisco</strong>
+              <p class="muted">Certificate placeholder for image or badge.</p>
+            </div>
+          </article>
+          <article class="cert-card reveal">
+            <div>
+              <strong>More Certifications</strong>
+              <p class="muted">Additional achievements can be added here as images or cards.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="problems">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span>Problems I Solve</span>
+          <h2>Helping people and organizations move from challenge to workable solution.</h2>
+        </div>
+
+        <div class="problems-grid">
+          <article class="problem-card reveal">
+            <div class="problem-icon">A</div>
+            <h3>Lack of websites</h3>
+            <p class="card-copy">I create clean and credible web experiences that improve visibility and trust.</p>
+          </article>
+          <article class="problem-card reveal">
+            <div class="problem-icon">B</div>
+            <h3>Unreliable power</h3>
+            <p class="card-copy">I support practical energy and electrical solutions that improve reliability.</p>
+          </article>
+          <article class="problem-card reveal">
+            <div class="problem-icon">C</div>
+            <h3>Inefficient systems</h3>
+            <p class="card-copy">I help simplify workflows, communication, and tools for better performance.</p>
+          </article>
+          <article class="problem-card reveal">
+            <div class="problem-icon">D</div>
+            <h3>Low sustainability awareness</h3>
+            <p class="card-copy">I use content, projects, and advocacy to make sustainability more actionable.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-work-with-me">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span>Why Work With Me</span>
+          <h2>A practical thinker with creative energy and technical depth.</h2>
+        </div>
+
+        <div class="why-grid">
+          <article class="info-card reveal">
+            <h3>What I bring</h3>
+            <div class="why-list">
+              <div class="why-item">A strong blend of digital and technical skills across software, content, and energy systems.</div>
+              <div class="why-item">A results-focused mindset built around practical problem solving.</div>
+              <div class="why-item">Efficient delivery with creativity, adaptability, and hands-on understanding.</div>
+              <div class="why-item">The ability to connect design thinking with real-world implementation.</div>
+            </div>
+          </article>
+
+          <article class="info-card reveal">
+            <h3>How I work</h3>
+            <p class="card-copy">
+              I value clarity, consistency, and impact. That means listening closely, understanding the goal, and
+              delivering solutions that feel polished, useful, and aligned with the bigger picture.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span>Contact</span>
+          <h2>Let's build something useful, sustainable, and memorable together.</h2>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card reveal">
+            <h3>Get in touch</h3>
+            <p class="card-copy">
+              I'm open to collaborations, freelance opportunities, training engagements, and impact-driven projects.
+            </p>
+            <div class="contact-links">
+              <a class="contact-link" href="mailto:asogwaprecious27@gmail.com">
+                <strong>Email</strong><br>
+                asogwaprecious27@gmail.com
+              </a>
+              <a class="contact-link" href="https://wa.me/2347017509585" target="_blank" rel="noreferrer">
+                <strong>WhatsApp</strong><br>
+                07017509585
+              </a>
+            </div>
+          </article>
+
+          <article class="contact-card reveal">
+            <h3>Send a message</h3>
+            <form action="#" method="post">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" placeholder="Your name">
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com">
+              </div>
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Tell me about your project or idea"></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Send Message</button>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Asogwa Precious. Built for GitHub Pages and Netlify deployment.</p>
+    </div>
+  </footer>
+
+  <script>
+    const body = document.body;
+    const themeToggle = document.getElementById("theme-toggle");
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    const storedTheme = localStorage.getItem("portfolio-theme");
+
+    if (storedTheme === "dark") {
+      body.classList.add("dark");
+    }
+
+    themeToggle.addEventListener("click", () => {
+      body.classList.toggle("dark");
+      localStorage.setItem("portfolio-theme", body.classList.contains("dark") ? "dark" : "light");
+    });
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+      });
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.16 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      observer.observe(element);
+    });
+  </script>
+</body>
+</html>
